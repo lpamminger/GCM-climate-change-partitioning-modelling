@@ -753,12 +753,14 @@ map_plot <- function(plotting_variable, size_variable, data, scale_limits, uncer
     guides(
       fill = guide_colourbar(
         direction = "horizontal",
-        barwidth = unit(12, "cm")
+        barwidth = unit(12, "cm"),
+        order = 1
       ),
       size = guide_bins(
         show.limits = TRUE,
         direction = "horizontal",
-        keywidth = 2
+        keywidth = 2,
+        order = 2
       )
     )
 }
@@ -793,7 +795,7 @@ rainfall_impact_1990 <- map_plot(
   uncertainty_limits = uncertainty_dot_limits,
   uncertainty_breaks = uncertainty_dot_breaks,
   colour_palette = "RdYlBu",
-  legend_title = "Relative Impact of Rainfall on Streamflow (rainfall effect / total effect)"
+  legend_title = "Relative Impact of Rainfall on Streamflow (Rainfall Effect/ Total Effect)"
 ) +
   geom_text(
     data = figure_label_1990,
@@ -829,7 +831,7 @@ rainfall_impact_2012 <- map_plot(
   uncertainty_limits = uncertainty_dot_limits,
   uncertainty_breaks = uncertainty_dot_breaks,
   colour_palette = "RdYlBu",
-  legend_title = "Relative Impact of Rainfall on Streamflow (rainfall effect / total effect)"
+  legend_title = "Relative Impact of Rainfall on Streamflow (Rainfall Effect/ Total Effect)"
 ) +
   geom_text(
     data = figure_label_2012,
@@ -848,7 +850,7 @@ rainfall_impact_2012 <- map_plot(
 ## patchwork together and save =================================================
 final_plot_rainfall_effect_plot <- (rainfall_impact_1990 | rainfall_impact_2012) +
   plot_layout(guides = "collect") &
-  theme(legend.position = "bottom")
+  theme(legend.position = "bottom") 
 
 ggsave(
   file = "map_CO2_relative_impact_of_rainfall_on_streamflow.pdf",
